@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks - Interactive Webpage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .tasks-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .task-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .task-card h2 {
+            color: #5a67d8;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        
+        .task-card p {
+            margin-bottom: 20px;
+            color: #4a5568;
+        }
+        
+        .color-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #5a67d8;
+            color: white;
+            margin-top: 10px;
+        }
+        
+        .color-button:hover {
+            opacity: 0.9;
+        }
+        
+        .greeting-box {
+            background: #edf2f7;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .greeting-box p {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .calculator {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .calculator input {
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .calculator input:focus {
+            border-color: #5a67d8;
+            outline: none;
+        }
+        
+        .calculator button {
+            padding: 12px 15px;
+            background: #48bb78;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .calculator button:hover {
+            background: #38a169;
+        }
+        
+        .result {
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d3748;
+            border: 2px dashed #cbd5e0;
+            margin-top: 10px;
+        }
+        
+        .explanation {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-top: 40px;
+        }
+        
+        .explanation h2 {
+            color: #5a67d8;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .explanation p {
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .tasks-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JavaScript Interactive Tasks</h1>
+            <p>Three practical JavaScript implementations with clean, modern UI</p>
+        </header>
+        
+        <div class="tasks-container">
+            <!-- Task 1: Color Changing Button -->
+            <div class="task-card">
+                <h2>Task 1: Color Changing Button</h2>
+                <p>Click the button below to change its color. Each click will cycle through different colors.</p>
+                <button id="colorButton" class="color-button">Click to Change My Color!</button>
+            </div>
+            
+            <!-- Task 2: Time-Based Greeting -->
+            <div class="task-card">
+                <h2>Task 2: Time-Based Greeting</h2>
+                <p>Click the button to see a greeting message based on the current time of day.</p>
+                <button id="greetingButton" class="color-button">Show Greeting</button>
+                <div id="greetingBox" class="greeting-box">
+                    <p>Your greeting will appear here</p>
+                </div>
+            </div>
+            
+            <!-- Task 3: Basic Calculator -->
+            <div class="task-card">
+                <h2>Task 3: Basic Calculator</h2>
+                <p>Enter two numbers and click calculate to see their sum.</p>
+                <div class="calculator">
+                    <input type="number" id="num1" placeholder="Enter first number">
+                    <input type="number" id="num2" placeholder="Enter second number">
+                    <button id="calculateBtn">Calculate Sum</button>
+                    <div id="result" class="result">Result will appear here</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="explanation">
+            <h2>How It Works</h2>
+            <p>This page demonstrates three JavaScript functionalities:</p>
+            
+            <h3>1. Color Changing Button</h3>
+            <p>The button cycles through an array of colors with each click using JavaScript event handling.</p>
+            <div class="code-block">
+                // Color array and index tracking<br>
+                const colors = ['#5a67d8', '#e53e3e', '#38a169', '#d69e2e', '#ed8936', '#9f7aea'];<br>
+                let colorIndex = 0;<br><br>
+                
+                // Event listener for button click<br>
+                colorButton.addEventListener('click', function() {<br>
+                &nbsp;&nbsp;colorIndex = (colorIndex + 1) % colors.length;<br>
+                &nbsp;&nbsp;this.style.backgroundColor = colors[colorIndex];<br>
+                });
+            </div>
+            
+            <h3>2. Time-Based Greeting</h3>
+            <p>JavaScript's Date object is used to get the current hour and display an appropriate greeting.</p>
+            <div class="code-block">
+                // Get current hour and determine greeting<br>
+                const hour = new Date().getHours();<br>
+                let greeting;<br><br>
+                
+                if (hour < 12) {<br>
+                &nbsp;&nbsp;greeting = "Good morning! Have a great day!";<br>
+                } else if (hour < 18) {<br>
+                &nbsp;&nbsp;greeting = "Good afternoon! Hope you're having a good day!";<br>
+                } else {<br>
+                &nbsp;&nbsp;greeting = "Good evening! Time to relax and unwind!";<br>
+                }
+            </div>
+            
+            <h3>3. Basic Calculator</h3>
+            <p>Two numbers are added together and the result is displayed using JavaScript arithmetic operations.</p>
+            <div class="code-block">
+                // Get input values and calculate sum<br>
+                const num1 = parseFloat(document.getElementById('num1').value) || 0;<br>
+                const num2 = parseFloat(document.getElementById('num2').value) || 0;<br>
+                const sum = num1 + num2;<br><br>
+                
+                // Display result<br>
+                resultDiv.textContent = `Result: ${num1} + ${num2} = ${sum}`;
+            </div>
+        </div>
+        
+        <footer>
+            <p>JavaScript Tasks Implementation &copy; 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Task 1: Color Changing Button
+        const colorButton = document.getElementById('colorButton');
+        const colors = ['#5a67d8', '#e53e3e', '#38a169', '#d69e2e', '#ed8936', '#9f7aea'];
+        let colorIndex = 0;
+
+        colorButton.addEventListener('click', function() {
+            colorIndex = (colorIndex + 1) % colors.length;
+            this.style.backgroundColor = colors[colorIndex];
+            
+            // Change text color for better contrast on lighter backgrounds
+            if (colorIndex === 2 || colorIndex === 3) {
+                this.style.color = '#2d3748';
+            } else {
+                this.style.color = 'white';
+            }
+        });
+
+        // Task 2: Time-Based Greeting
+        const greetingButton = document.getElementById('greetingButton');
+        const greetingBox = document.getElementById('greetingBox');
+
+        greetingButton.addEventListener('click', function() {
+            const hour = new Date().getHours();
+            let greeting;
+            
+            if (hour < 12) {
+                greeting = "Good morning! Have a great day! ☀️";
+            } else if (hour < 18) {
+                greeting = "Good afternoon! Hope you're having a good day! 🌤️";
+            } else {
+                greeting = "Good evening! Time to relax and unwind! 🌙";
+            }
+            
+            greetingBox.innerHTML = `<p>${greeting}</p>`;
+        });
+
+        // Task 3: Basic Calculator
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resultDiv = document.getElementById('result');
+
+        calculateBtn.addEventListener('click', function() {
+            const num1 = parseFloat(document.getElementById('num1').value) || 0;
+            const num2 = parseFloat(document.getElementById('num2').value) || 0;
+            const sum = num1 + num2;
+            
+            resultDiv.textContent = `Result: ${num1} + ${num2} = ${sum}`;
+            resultDiv.style.backgroundColor = '#c6f6d5';
+        });
+    </script>
+</body>
+</html>

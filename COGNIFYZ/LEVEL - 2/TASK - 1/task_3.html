@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulma Framework - Responsive Cards & Grid</title>
+    <!-- Bulma CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 1.5rem;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+        
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s;
+        }
+        
+        .card:hover .card-image img {
+            transform: scale(1.05);
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        
+        .card-footer {
+            border-top: 1px solid #f0f0f0;
+            padding: 1rem 1.5rem;
+        }
+        
+        .tag {
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-title {
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+        
+        .custom-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item has-text-white has-text-weight-bold is-size-4" href="#">
+                    <i class="fas fa-cube mr-2"></i> BulmaUI
+                </a>
+                
+                <a role="button" class="navbar-burger has-text-white" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+            
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item has-text-white" href="#">
+                        Home
+                    </a>
+                    <a class="navbar-item has-text-white" href="#cards">
+                        Cards
+                    </a>
+                    <a class="navbar-item has-text-white" href="#grid">
+                        Grid
+                    </a>
+                    <a class="navbar-item has-text-white" href="#features">
+                        Features
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container has-text-centered">
+            <h1 class="hero-title">Bulma Framework</h1>
+            <p class="hero-subtitle">Build beautiful, responsive layouts with modern CSS framework</p>
+            <div class="buttons is-centered">
+                <a class="button is-light is-medium" href="#cards">
+                    <span>Explore Cards</span>
+                    <span class="icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </span>
+                </a>
+                
+                <a class="button is-outlined is-light is-medium" href="#" target="_blank">
+                    <span>Bulma Docs</span>
+                    <span class="icon">
+                        <i class="fas fa-external-link-alt"></i>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="section" id="cards">
+        <div class="container">
+            <h2 class="title is-2 section-title">Responsive Card Components</h2>
+            <p class="subtitle is-5 has-text-grey">Beautiful cards that adapt to any screen size</p>
+            
+            <div class="columns is-multiline">
+                <!-- Card 1 -->
+                <div class="column is-4">
+                    <div class="card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Web Development">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <div class="media">
+                                <div class="media-content">
+                                    <p class="card-title is-size-4">Web Development</p>
+                                </div>
+                            </div>
+                            <div class="content">
+                                <p>Learn how to build modern, responsive websites using the latest technologies and frameworks. Perfect for beginners and advanced developers alike.</p>
+                                <br>
+                                <time datetime="2023-06-15">June 15, 2023</time>
+                            </div>
+                        </div>
+                        <footer class="card-footer">
+                            <a href="#" class="card-footer-item">
+                                <span class="icon">
+                                    <i class="fas fa-share"></i>
+                                </span>
+                                <span>Share</span>
+                            </a>
+                            <a href="#" class="card-footer-item">
+                                <span class="icon">
+                                    <i class="fas fa-heart"></i>
+                                </span>
+                                <span>Like</span>
+                            </a>
+                            <a href="#" class="card-footer-item">
+                                <span class="icon">
+                                    <i class="fas fa-bookmark"></i>
+                                </span>
+                                <span>Save</span>
+                            </a>
+                        </footer>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="column is-4">
+                    <div class="card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Mobile Design">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <div class="media">
+                                <div class="media-content">
+                                    <p class="card-title is-size-4">Mobile Design</p>
+                                </div>
+                            </div>
+                            <div class="content">
+                                <p>Create stunning mobile interfaces with responsive design principles. Ensure your applications look great on all devices and screen sizes.</p>
+                                <br>
+                                <div class="tags">
+                                    <span class="tag is-primary">UI/UX</span>
+                                    <span class="tag is-info">Responsive</span>
+                                    <span class="tag is-success">Mobile First</span>
+                                </div>
+                            </div>
+                        </div>
+                        <footer class="card-footer">
+                            <a href="#" class="card-footer-item">Read More</a>
+                            <a href="#" class="card-footer-item">View Examples</a>
+                        </footer>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="column is-4">
+                    <div class="card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Data Analytics">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <div class="media">
+                                <div class="media-content">
+                                    <p class="card-title is-size-4">Data Analytics</p>
+                                </div>
+                            </div>
+                            <div class="content">
+                                <p>Transform raw data into meaningful insights. Learn data visualization techniques and tools to make informed business decisions.</p>
+                                <br>
+                                <div class="level is-mobile">
+                                    <div class="level-left">
+                                        <div class="level-item">
+                                            <span class="icon has-text-info">
+                                                <i class="fas fa-clock"></i>
+                                            </span>
+                                            <span>5h 20m</span>
+                                        </div>
+                                        <div class="level-item">
+                                            <span class="icon has-text-success">
+                                                <i class="fas fa-signal"></i>
+                                            </span>
+                                            <span>Advanced</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <footer class="card-footer">
+                            <a href="#" class="card-footer-item">Enroll Now</a>
+                            <a href="#" class="card-footer-item">Preview</a>
+                        </footer>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid Layout Section -->
+    <section class="section has-background-light" id="grid">
+        <div class="container">
+            <h2 class="title is-2 section-title">Responsive Grid Layout</h2>
+            <p class="subtitle is-5 has-text-grey">Flexible grid system that works on all devices</p>
+            
+            <!-- Grid Example 1 -->
+            <div class="block">
+                <h3 class="title is-4 has-text-primary">Auto Grid</h3>
+                <p class="subtitle is-6">Columns automatically resize based on screen size</p>
+                
+                <div class="columns is-multiline">
+                    <div class="column">
+                        <div class="box has-background-primary-light has-text-centered p-5">
+                            <p class="title is-5">Column 1</p>
+                            <p>This column will resize automatically based on available space.</p>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="box has-background-info-light has-text-centered p-5">
+                            <p class="title is-5">Column 2</p>
+                            <p>This column will resize automatically based on available space.</p>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="box has-background-success-light has-text-centered p-5">
+                            <p class="title is-5">Column 3</p>
+                            <p>This column will resize automatically based on available space.</p>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="box has-background-warning-light has-text-centered p-5">
+                            <p class="title is-5">Column 4</p>
+                            <p>This column will resize automatically based on available space.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Grid Example 2 -->
+            <div class="block">
+                <h3 class="title is-4 has-text-primary">Fixed Grid</h3>
+                <p class="subtitle is-6">Columns have specific sizes on different screen sizes</p>
+                
+                <div class="columns is-multiline">
+                    <div class="column is-12-mobile is-6-tablet is-3-desktop">
+                        <div class="box has-background-danger-light has-text-centered p-4">
+                            <p class="title is-5">Mobile: 12</p>
+                            <p class="subtitle is-6">Tablet: 6</p>
+                            <p class="subtitle is-6">Desktop: 3</p>
+                        </div>
+                    </div>
+                    <div class="column is-12-mobile is-6-tablet is-3-desktop">
+                        <div class="box has-background-link-light has-text-centered p-4">
+                            <p class="title is-5">Mobile: 12</p>
+                            <p class="subtitle is-6">Tablet: 6</p>
+                            <p class="subtitle is-6">Desktop: 3</p>
+                        </div>
+                    </div>
+                    <div class="column is-12-mobile is-6-tablet is-3-desktop">
+                        <div class="box has-background-info-light has-text-centered p-4">
+                            <p class="title is-5">Mobile: 12</p>
+                            <p class="subtitle is-6">Tablet: 6</p>
+                            <p class="subtitle is-6">Desktop: 3</p>
+                        </div>
+                    </div>
+                    <div class="column is-12-mobile is-6-tablet is-3-desktop">
+                        <div class="box has-background-success-light has-text-centered p-4">
+                            <p class="title is-5">Mobile: 12</p>
+                            <p class="subtitle is-6">Tablet: 6</p>
+                            <p class="subtitle is-6">Desktop: 3</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Grid Example 3 -->
+            <div class="block">
+                <h3 class="title is-4 has-text-primary">Nested Grid</h3>
+                <p class="subtitle is-6">Grids can be nested inside other grid columns</p>
+                
+                <div class="columns">
+                    <div class="column is-8">
+                        <div class="box has-background-white-bis p-5">
+                            <p class="title is-5">Main Content Area</p>
+                            <p>This is the main content column that takes up 8 columns on desktop.</p>
+                            
+                            <div class="columns is-multiline mt-4">
+                                <div class="column is-6">
+                                    <div class="box has-background-primary-light p-3">
+                                        <p class="title is-6">Nested Column 1</p>
+                                        <p>This is a nested column inside the main content.</p>
+                                    </div>
+                                </div>
+                                <div class="column is-6">
+                                    <div class="box has-background-info-light p-3">
+                                        <p class="title is-6">Nested Column 2</p>
+                                        <p>This is a nested column inside the main content.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-4">
+                        <div class="box has-background-warning-light p-5">
+                            <p class="title is-5">Sidebar</p>
+                            <p>This sidebar takes up 4 columns on desktop and stacks on mobile.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <h2 class="title is-2 section-title">Framework Features</h2>
+            <p class="subtitle is-5 has-text-grey">Why choose Bulma for your next project?</p>
+            
+            <div class="columns is-multiline">
+                <div class="column is-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="feature-title is-size-4">Mobile First</h3>
+                        <p>Bulma is a mobile-first framework, ensuring your designs look great on all devices.</p>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3 class="feature-title is-size-4">Modular</h3>
+                        <p>Import only what you need. Bulma's modular structure keeps your CSS lean and efficient.</p>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="feature-title is-size-4">Easy to Learn</h3>
+                        <p>With intuitive class names and comprehensive documentation, Bulma is easy to pick up.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="columns is-vcentered">
+                <div class="column is-8">
+                    <p class="title is-4 has-text-white">Bulma Framework Demo</p>
+                    <p class="subtitle is-6 has-text-light">A demonstration of responsive cards and grid layouts using the Bulma CSS framework.</p>
+                </div>
+                <div class="column is-4">
+                    <div class="social-icons has-text-right">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-dev"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="content has-text-centered has-text-light">
+                <p>© 2025 Bulma Framework Demo. This page is created for demonstration purposes.</p>
+                <p class="mt-2">
+                    <span class="custom-badge">
+                        <i class="fas fa-code mr-1"></i> Made with Bulma
+                    </span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for mobile menu -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get all "navbar-burger" elements
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            
+            // Add a click event on each of them
+            $navbarBurgers.forEach( el => {
+                el.addEventListener('click', () => {
+                    
+                    // Get the target from the "data-target" attribute
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    
+                    // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                    
+                });
+            });
+        });
+    </script>
+</body>
+</html>
